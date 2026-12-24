@@ -13,5 +13,9 @@ COPY alembic.ini ./
 COPY alembic/ ./alembic/
 COPY app/ ./app/
 
+# Run as a non-root user
+RUN useradd --create-home appuser
+USER appuser
+
 # Run Alembic migrations then start the CLI app
 CMD ["bash", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
