@@ -22,8 +22,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    env_file:
-      - .env.local      # <- for JWT, DATABASE_URL, etc.
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://squire:squire@db:5432/squire}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-insecure-change-me}
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:5173}
     volumes:
       - .:/usr/src/app
     working_dir: /usr/src/app

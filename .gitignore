@@ -10,6 +10,11 @@ __pycache__/
 # Environment variables
 .env.local
 
+# Extension signing keys, packed builds, backups
+*.pem
+*.crx
+*.bak
+
 # SQLite DB (for dev only)
 *.db
 "squire.db" 
