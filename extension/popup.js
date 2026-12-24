@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     chrome.storage.sync.set(
       {
-        // Storing credentials securely on chrome storage
+        // Needs to be updated: credentials are stored unencrypted in chrome storage
         apiBaseUrl,
         email,
         password,
