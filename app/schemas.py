@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from typing import Optional
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field, EmailStr, field_validator
 import uuid
 from typing import List, Dict, Any
 
@@ -20,6 +20,12 @@ class JobBase(BaseModel):
     application_url: Optional[str] = None
     cv: Optional[str] = None
     cover_letter: Optional[str] = None
+
+    # HTML date inputs send "" when left empty
+    @field_validator("date_applied", "next_action", mode="before")
+    @classmethod
+    def empty_date_to_none(cls, value):
+        return None if value == "" else value
 
 # --------------------------------------------------
 # Schema for creating a new job (client input)

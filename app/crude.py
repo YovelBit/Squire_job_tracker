@@ -1,7 +1,7 @@
 from sqlalchemy import asc, desc, func
 from app.db import SessionLocal
 from app.models import Job
-from datetime import timezone, datetime
+from datetime import date, timedelta, timezone, datetime
 from app import util
 import uuid
 
@@ -55,6 +55,10 @@ def list_jobs(user_id: int, filters: dict | None = None, order_by: str = "public
 def add_job(job_data: dict)-> Job | None:
     # Normalize the input data
     util.normalize(job_data)  
+
+    # Default the follow-up to a week from today
+    if not job_data.get("next_action"):
+        job_data["next_action"] = date.today() + timedelta(days=7)
     
     # Check required fields
     if not util.checklist(job_data):  
